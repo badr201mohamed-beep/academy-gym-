@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Gym - أكاديمي جيم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(20,20,20,0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(234, 179, 8, 0.5), 0 0 20px rgba(234, 179, 8, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(to right, #1f2937, #1f2937);
+            z-index: 1;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, #eab308, #f59e0b, #eab308);
+            border-radius: inherit;
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(234, 179, 8, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #eab308;
+            border-radius: 4px;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        .whatsapp-btn:hover {
+            background: linear-gradient(135deg, #22c35e 0%, #0f7a6e 100%);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-yellow-500/20 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-dumbbell text-black text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-yellow-500 tracking-wider">ACADEMY GYM</h1>
+                    <p class="text-xs text-gray-400 -mt-1">أكاديمي جيم</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="hover:text-yellow-500 transition-colors font-semibold">الرئيسية</a>
+                <a href="#about" class="hover:text-yellow-500 transition-colors font-semibold">من نحن</a>
+                <a href="#schedule" class="hover:text-yellow-500 transition-colors font-semibold">مواعيد العمل</a>
+                <a href="#calculator" class="hover:text-yellow-500 transition-colors font-semibold">حاسبة اللياقة</a>
+                <a href="#contact" class="hover:text-yellow-500 transition-colors font-semibold">تواصل معنا</a>
+            </div>
+            <button class="md:hidden text-2xl text-yellow-500" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black/95 border-t border-yellow-500/20">
+            <div class="flex flex-col p-4 gap-4 text-center">
+                <a href="#home" class="py-2 hover:text-yellow-500" onclick="toggleMobileMenu()">الرئيسية</a>
+                <a href="#about" class="py-2 hover:text-yellow-500" onclick="toggleMobileMenu()">من نحن</a>
+                <a href="#schedule" class="py-2 hover:text-yellow-500" onclick="toggleMobileMenu()">مواعيد العمل</a>
+                <a href="#calculator" class="py-2 hover:text-yellow-500" onclick="toggleMobileMenu()">حاسبة اللياقة</a>
+                <a href="#contact" class="py-2 hover:text-yellow-500" onclick="toggleMobileMenu()">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="slide-in">
+                <div class="inline-block mb-4 px-6 py-2 rounded-full border border-yellow-500/50 bg-yellow-500/10">
+                    <span class="text-yellow-400 font-bold tracking-widest text-sm">نادي كمال الأجسام المتخصص</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    <span class="text-white">ابني</span>
+                    <span class="text-yellow-500 neon-text"> جسمك</span>
+                    <br>
+                    <span class="text-white">بطريقة</span>
+                    <span class="text-yellow-500 neon-text"> احترافية</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    انضم إلى أكاديمي جيم وتحول إلى النسخة الأفضل من نفسك مع نخبة من أفضل الكباتنة المتخصصين في بناء الأجسام
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-yellow-500/25">
+                        <i class="fas fa-phone ml-2"></i>
+                        احجز جلستك الآن
+                    </a>
+                    <a href="#calculator" class="border-2 border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black font-bold py-4 px-8 rounded-full transition-all">
+                        <i class="fas fa-calculator ml-2"></i>
+                        احسب مؤشرك
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 slide-in delay-200">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-yellow-500 mb-1">+500</div>
+                    <div class="text-gray-400 text-sm">متدرب سعيد</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-yellow-500 mb-1">+10</div>
+                    <div class="text-gray-400 text-sm">سنوات خبرة</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-yellow-500 mb-1">24/6</div>
+                    <div class="text-gray-400 text-sm">يوم عمل</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-3xl font-bold text-yellow-500 mb-1">100%</div>
+                    <div class="text-gray-400 text-sm">نتائج مضمونة</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-yellow-500 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">من نحن</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-yellow-500/20 rounded-3xl blur-xl"></div>
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Gym Equipment" 
+                         class="relative rounded-3xl shadow-2xl w-full object-cover h-96">
+                    <div class="absolute -bottom-6 -right-6 bg-yellow-500 text-black p-6 rounded-2xl shadow-xl">
+                        <div class="text-3xl font-bold">100%</div>
+                        <div class="text-sm font-semibold">التزام تام</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-yellow-500">أكاديمي جيم - وجهتك الأولى للياقة</h3>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                        نادي أكاديمي جيم هو وجهتك المثالية لبناء الجسم المثالي في دمنهور. نقدم بيئة تدريبية احترافية مع أحدث المعدات وأفضل الكباتنة المتخصصين في مجال كمال الأجسام واللياقة البدنية.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+                                <i class="fas fa-medal text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">تدريب احترافي</div>
+                                <div class="text-sm text-gray-400">مع كباتنة معتمدين</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+                                <i class="fas fa-dumbbell text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">أحدث المعدات</div>
+                                <div class="text-sm text-gray-400">لجميع التمارين</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">متابعة يومية</div>
+                                <div class="text-sm text-gray-400">للتقدم المستمر</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+                                <i class="fas fa-heartbeat text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">برامج صحية</div>
+                                <div class="text-sm text-gray-400">مخصصة لكل فرد</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaches Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">الكباتنة</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400">نخبة من أفضل المدربين المتخصصين في بناء الأجسام</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Coach 1 -->
+                <div class="glass-card rounded-3xl p-8 text-center hover:transform hover:scale-105 transition-all duration-300 border border-yellow-500/30">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 p-1">
+                        <div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center overflow-hidden">
+                            <i class="fas fa-user-tie text-5xl text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">الكابتن محمد أبو السيد</h3>
+                    <p class="text-gray-400 mb-4">مدرب كمال أجسام متخصص</p>
+                    <div class="flex flex-col gap-3">
+                        <a href="tel:01096585997" class="bg-yellow-500 text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-phone"></i>
+                            01096585997
+                        </a>
+                        <a href="https://wa.me/201096585997" target="_blank" class="whatsapp-btn text-white px-6 py-2 rounded-full font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-500/20">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            تواصل واتساب
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Coach 2 -->
+                <div class="glass-card rounded-3xl p-8 text-center hover:transform hover:scale-105 transition-all duration-300 border border-yellow-500/30">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 p-1">
+                        <div class="w-full h-full rounded-full bg-gray-800 flex items-center justify-center overflow-hidden">
+                            <i class="fas fa-user-tie text-5xl text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-yellow-500 mb-2">الكابتن أحمد أبو السيد</h3>
+                    <p class="text-gray-400 mb-4">مدرب كمال أجسام متخصص</p>
+                    <div class="flex flex-col gap-3">
+                        <a href="tel:01065008552" class="bg-yellow-500 text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-phone"></i>
+                            01065008552
+                        </a>
+                        <a href="https://wa.me/201065008552" target="_blank" class="whatsapp-btn text-white px-6 py-2 rounded-full font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-500/20">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            تواصل واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 bg-gray-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">مواعيد العمل</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400">نحن هنا من أجلك طوال الأسبوع ما عدا الجمعة</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Saturday to Wednesday -->
+                <div class="glass-card rounded-3xl p-8 border-l-4 border-yellow-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-yellow-500 text-2xl">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">السبت - الأربعاء</h3>
+                            <span class="text-yellow-500 font-semibold">6 أيام متواصلة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-sun text-yellow-400 text-xl"></i>
+                                <span class="font-semibold">الفترة الصباحية</span>
+                            </div>
+                            <span class="text-yellow-500 font-bold text-lg">12:00 ظ - 4:30 م</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-moon text-yellow-400 text-xl"></i>
+                                <span class="font-semibold">الفترة المسائية</span>
+                            </div>
+                            <span class="text-yellow-500 font-bold text-lg">7:00 م - 1:00 ص</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thursday -->
+                <div class="glass-card rounded-3xl p-8 border-l-4 border-yellow-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-yellow-500 text-2xl">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">يوم الخميس</h3>
+                            <span class="text-yellow-500 font-semibold">يوم مميز</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-sun text-yellow-400 text-xl"></i>
+                                <span class="font-semibold">الفترة الصباحية</span>
+                            </div>
+                            <span class="text-yellow-500 font-bold text-lg">12:00 ظ - 4:30 م</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-800/50 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-moon text-yellow-400 text-xl"></i>
+                                <span class="font-semibold">الفترة المسائية</span>
+                            </div>
+                            <span class="text-yellow-500 font-bold text-lg">7:00 م - 10:00 م</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friday Notice -->
+            <div class="mt-8 max-w-5xl mx-auto">
+                <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center">
+                    <i class="fas fa-info-circle text-red-400 text-2xl mb-2"></i>
+                    <p class="text-red-400 font-bold text-lg">يوم الجمعة - إجازة أسبوعية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Calculator Section -->
+    <section id="calculator" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">حاسبة اللياقة البدنية</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400">احسب مؤشر كتلة جسمك واحصل على تقييم احترافي</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 md:p-12">
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <!-- Goal -->
+                        <div>
+                            <label class="block text-yellow-500 font-bold mb-3 text-lg">الهدف</label>
+                            <select id="goal" class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 focus:outline-none transition-colors">
+                                <option value="lose">إنقاص الوزن</option>
+                                <option value="maintain" selected>المحافظة على الوزن</option>
+                                <option value="gain">زيادة الوزن / عضلات</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Height -->
+                        <div>
+                            <label class="block text-yellow-500 font-bold mb-3 text-lg">الطول (سم)</label>
+                            <input type="number" id="height" placeholder="مثال: 175" 
+                                   class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 focus:outline-none transition-colors text-center text-xl font-bold">
+                        </div>
+                        
+                        <!-- Weight -->
+                        <div>
+                            <label class="block text-yellow-500 font-bold mb-3 text-lg">الوزن (كجم)</label>
+                            <input type="number" id="weight" placeholder="مثال: 75" 
+                                   class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 focus:outline-none transition-colors text-center text-xl font-bold">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calculateFitness()" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 rounded-xl text-lg transition-all transform hover:scale-[1.02] shadow-lg shadow-yellow-500/25 mb-8">
+                        <i class="fas fa-calculator ml-2"></i>
+                        احسب الآن
+                    </button>
+                    
+                    <!-- Results -->
+                    <div id="result" class="hidden">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-gray-900 rounded-2xl p-6 text-center border-2 border-gray-700">
+                                <div class="text-gray-400 mb-2">مؤشر كتلة الجسم (BMI)</div>
+                                <div id="bmiValue" class="text-5xl font-black text-yellow-500 mb-2">--</div>
+                                <div id="bmiStatus" class="text-lg font-bold">--</div>
+                            </div>
+                            <div class="bg-gray-900 rounded-2xl p-6 text-center border-2 border-gray-700">
+                                <div class="text-gray-400 mb-2">الوزن المثالي</div>
+                                <div id="idealWeight" class="text-5xl font-black text-yellow-500 mb-2">--</div>
+                                <div class="text-lg font-bold text-gray-300">كجم</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-900 rounded-2xl p-6 border-2 border-gray-700">
+                            <h4 class="text-xl font-bold text-yellow-500 mb-4"><i class="fas fa-clipboard-list ml-2"></i> التوصيات المخصصة</h4>
+                            <div id="recommendations" class="space-y-3 text-gray-300"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">موقع النادي</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full mb-4"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 border border-yellow-500/30">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-full md:w-1/2">
+                        <div class="bg-gray-800 rounded-2xl p-6 space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center text-yellow-500 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">العنوان التفصيلي</h4>
+                                    <p class="text-gray-400">دمنهور - مشتل كرم خلف كافيه والي أمام القاعة الملكية</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center text-yellow-500 flex-shrink-0">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">أقرب معلم</h4>
+                                    <p class="text-gray-400">مشتل كرم - كافيه والي - القاعة الملكية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div class="bg-gray-800 rounded-2xl h-64 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-transparent"></div>
+                            <div class="text-center relative z-10">
+                                <i class="fas fa-map-marked-alt text-6xl text-yellow-500 mb-4 floating"></i>
+                                <p class="text-gray-400">دمنهور - مشتل كرم</p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=دمنهور+مشتل+كرم" target="_blank" class="inline-block mt-4 text-yellow-500 hover:text-yellow-400 font-bold">
+                                    <i class="fas fa-external-link-alt ml-1"></i>
+                                    فتح في خرائط جوجل
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">تواصل معنا</h2>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400">نحن في انتظارك للانضمام إلى عائلتنا الرياضية</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Phone 1 -->
+                <div class="glass-card rounded-2xl p-6 text-center border border-yellow-500/20">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500 pulse-ring">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">الكابتن محمد</h3>
+                    <p class="text-yellow-500 font-bold text-lg mb-3">01096585997</p>
+                    <div class="flex flex-col gap-2">
+                        <a href="tel:01096585997" class="bg-yellow-500 text-black py-2 rounded-lg font-bold hover:bg-yellow-400 transition-colors text-sm">
+                            <i class="fas fa-phone ml-1"></i> اتصال
+                        </a>
+                        <a href="https://wa.me/201096585997" target="_blank" class="whatsapp-btn text-white py-2 rounded-lg font-bold transition-all text-sm flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp"></i> واتساب
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Phone 2 -->
+                <div class="glass-card rounded-2xl p-6 text-center border border-yellow-500/20">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500 pulse-ring">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">الكابتن أحمد</h3>
+                    <p class="text-yellow-500 font-bold text-lg mb-3">01065008552</p>
+                    <div class="flex flex-col gap-2">
+                        <a href="tel:01065008552" class="bg-yellow-500 text-black py-2 rounded-lg font-bold hover:bg-yellow-400 transition-colors text-sm">
+                            <i class="fas fa-phone ml-1"></i> اتصال
+                        </a>
+                        <a href="https://wa.me/201065008552" target="_blank" class="whatsapp-btn text-white py-2 rounded-lg font-bold transition-all text-sm flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp"></i> واتساب
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/share/1KhGb8ygJa/" target="_blank" class="glass-card rounded-2xl p-6 text-center hover:bg-blue-500/10 transition-all group border border-blue-500/20 hover:border-blue-500">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">فيسبوك</h3>
+                    <p class="text-blue-400 font-bold">Academy Gym</p>
+                    <p class="text-sm text-gray-400 mt-2">تابعنا على فيسبوك</p>
+                </a>
+                
+                <!-- Location -->
+                <div class="glass-card rounded-2xl p-6 text-center border border-yellow-500/20">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500">
+                        <i class="fas fa-map-marker-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">الموقع</h3>
+                    <p class="text-yellow-500 font-bold">دمنهور</p>
+                    <p class="text-sm text-gray-400 mt-2">مشتل كرم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201096585997" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 whatsapp-btn rounded-full flex items-center justify-center text-white shadow-lg shadow-green-500/30 hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-yellow-500/20 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-dumbbell text-black text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-yellow-500">ACADEMY GYM</h1>
+                        <p class="text-xs text-gray-500">أكاديمي جيم - دمنهور</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 text-sm">جميع الحقوق محفوظة © 2026</p>
+                    <p class="text-gray-600 text-xs mt-1">تصميم وتطوير - أكاديمي جيم</p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="https://www.facebook.com/share/1KhGb8ygJa/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/201096585997" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-green-600 hover:text-white transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="tel:01096585997" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-green-600 hover:text-white transition-all">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/95');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-black/95');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fitness Calculator
+        function calculateFitness() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const goal = document.getElementById('goal').value;
+            
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                alert('الرجاء إدخال الطول والوزن بشكل صحيح');
+                return;
+            }
+            
+            // Calculate BMI
+            const heightInMeters = height / 100;
+            const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(1);
+            
+            // Calculate Ideal Weight (using Devine formula for men)
+            const idealWeight = (50 + 2.3 * ((height / 2.54) - 60)).toFixed(1);
+            
+            // Determine BMI Status
+            let status, statusColor, recommendations = [];
+            
+            if (bmi < 18.5) {
+                status = 'نقص في الوزن';
+                statusColor = 'text-blue-400';
+                recommendations = [
+                    'يركز على نظام غذائي غني بالبروتين والكربوهيدرات المعقدة',
+                    'تمارين القوة الأساسية لبناء الكتلة العضلية',
+                    'زيادة عدد الوجبات اليومية إلى 5-6 وجبات',
+                    'التركيز على تمارين الـ Compound مثل السكوات والديدليفت'
+                ];
+            } else if (bmi < 25) {
+                status = 'وزن طبيعي';
+                statusColor = 'text-green-400';
+                recommendations = [
+                    'المحافظة على النظام الغذائي المتوازن',
+                    'تنويع التمارين بين الكارديو وتمارين القوة',
+                    'التركيز على زيادة الكثافة العضلية',
+                    'شرب 3-4 لترات ماء يومياً'
+                ];
+            } else if (bmi < 30) {
+                status = 'وزن زائد';
+                statusColor = 'text-yellow-400';
+                recommendations = [
+                    'نظام غذائي منخفض الكربوهيدرات والسكريات',
+                    'تمارين كارديو يومية لمدة 30-45 دقيقة',
+                    'تمارين HIIT لحرق الدهون بفعالية',
+                    'تقليل الوجبات السريعة والمشروبات الغازية'
+                ];
+            } else {
+                status = 'سمنة';
+                statusColor = 'text-red-400';
+                recommendations = [
+                    'استشارة الطبيب قبل بدء أي برنامج رياضي',
+                    'بدء بتمارين خفيفة مثل المشي والسباحة',
+                    'نظام غذائي صارم تحت إشراف متخصص',
+                    'التركيز على النشاط اليومي المنتظم'
+                ];
+            }
+            
+            // Goal-based adjustments
+            if (goal === 'lose' && bmi > 25) {
+                recommendations.unshift('🏃‍♂️ هدفك: إنقاص الوزن - ركز على الكارديو والدايت الصحي');
+            } else if (goal === 'gain' && bmi < 25) {
+                recommendations.unshift('💪 هدفك: بناء العضلات - ركز على البروتين وتمارين الأوزان الثقيلة');
+            } else if (goal === 'maintain') {
+                recommendations.unshift('⚖️ هدفك: المحافظة - حافظ على توازن الكارديو والقوة');
+            }
+            
+            // Display Results
+            document.getElementById('bmiValue').textContent = bmi;
+            document.getElementById('bmiStatus').textContent = status;
+            document.getElementById('bmiStatus').className = `text-lg font-bold ${statusColor}`;
+            document.getElementById('idealWeight').textContent = idealWeight;
+            
+            const recContainer = document.getElementById('recommendations');
+            recContainer.innerHTML = recommendations.map(rec => 
+                `<div class="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg">
+                    <i class="fas fa-check-circle text-yellow-500 mt-1"></i>
+                    <span>${rec}</span>
+                </div>`
+            ).join('');
+            
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
